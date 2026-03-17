@@ -70,3 +70,58 @@ export interface WatchlistItem {
   name: string;
   addedAt: string;
 }
+
+// Portfolio / Paper Trading types
+
+export interface Portfolio {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  startingCash: number;
+  cash: number;
+  holdings: PortfolioHolding[];
+  sectorAllocations: SectorAllocation[];
+  transactions: Transaction[];
+}
+
+export interface PortfolioHolding {
+  symbol: string;
+  name: string;
+  shares: number;
+  avgCostBasis: number;
+  addedAt: string;
+}
+
+export interface SectorAllocation {
+  sector: string;
+  etfSymbol: string;
+  shares: number;
+  avgCostBasis: number;
+  addedAt: string;
+}
+
+export type TransactionType = "buy" | "sell";
+
+export interface Transaction {
+  id: string;
+  type: TransactionType;
+  symbol: string;
+  name: string;
+  shares: number;
+  pricePerShare: number;
+  totalAmount: number;
+  timestamp: string;
+  isSector?: boolean;
+}
+
+export interface PortfolioSummary {
+  totalValue: number;
+  totalCost: number;
+  totalGainLoss: number;
+  totalGainLossPercent: number;
+  cash: number;
+  holdingsValue: number;
+  dayChange: number;
+  dayChangePercent: number;
+}
