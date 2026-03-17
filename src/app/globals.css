@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #e5e7eb;
+  --card: #111118;
+  --card-border: #1e1e2e;
+  --accent: #3b82f6;
+  --gain: #22c55e;
+  --loss: #ef4444;
+  --muted: #6b7280;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+
+/* Card component */
+.card {
+  @apply rounded-xl border border-[#1e1e2e] bg-[#111118] p-4;
+}
+
+/* Gain/Loss colors */
+.text-gain { color: var(--gain); }
+.text-loss { color: var(--loss); }
+.text-muted { color: var(--muted); }
+
+/* Pulse animation for loading */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
